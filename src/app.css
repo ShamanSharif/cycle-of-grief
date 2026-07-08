@@ -1,0 +1,78 @@
+@import 'tailwindcss';
+
+:root {
+	font-family: 'Avenir Next', Avenir, 'Century Gothic', sans-serif;
+	color: #f6f0e5;
+	background: #070706;
+	font-synthesis: none;
+	text-rendering: optimizeLegibility;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html,
+body {
+	margin: 0;
+	min-width: 320px;
+	min-height: 100%;
+	overflow: hidden;
+	background: #070706;
+}
+
+button {
+	font: inherit;
+}
+
+::selection {
+	color: #17120b;
+	background: #e9bf78;
+}
+
+@keyframes pan-shake {
+	0%,
+	100% {
+		transform: scale(1.075) translate3d(-0.35%, -0.15%, 0);
+	}
+	20% {
+		transform: scale(1.09) translate3d(0.65%, 0.2%, 0) rotate(0.12deg);
+	}
+	45% {
+		transform: scale(1.08) translate3d(-0.15%, 0.6%, 0) rotate(-0.1deg);
+	}
+	70% {
+		transform: scale(1.095) translate3d(0.4%, -0.45%, 0);
+	}
+}
+
+@keyframes melt-blur {
+	0%,
+	100% {
+		transform: scale(1.04) rotate(-0.22deg) skewX(-0.15deg);
+		filter: blur(0.8px) saturate(0.75);
+	}
+	50% {
+		transform: scale(1.075) rotate(0.28deg) skewX(0.35deg);
+		filter: blur(2.6px) saturate(0.6);
+	}
+}
+
+.animate-pan-shake {
+	animation: pan-shake 0.7s steps(3, end) infinite;
+}
+
+.animate-melt-blur {
+	animation: melt-blur 4.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		scroll-behavior: auto !important;
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
+}
